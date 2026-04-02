@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How I grew organic trekking inquiries by 35% in 12 months — Sujeev Shahi</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#0d0d0d;--bg2:#161616;--bg3:#1f1f1f;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);--text:#f0ede8;--text2:#a09a92;--text3:#635e58;--accent:#c8f064;--accent-dim:rgba(200,240,100,0.1);--nav-bg:rgba(13,13,13,0.92);}
+[data-theme="light"]{--bg:#f8f6f1;--bg2:#ffffff;--bg3:#f0ede8;--border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);--text:#1a1a1a;--text2:#5a5550;--text3:#9a9590;--accent:#5a8f00;--accent-dim:rgba(90,143,0,0.1);--nav-bg:rgba(248,246,241,0.92);}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased;transition:background 0.3s,color 0.3s;}
+nav{position:sticky;top:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:56px;}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:18px;color:var(--text);text-decoration:none;}
+.nav-right{display:flex;align-items:center;gap:1.5rem;}
+.nav-links{display:flex;gap:1.8rem;}
+.nav-links a{font-size:13px;color:var(--text2);letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--accent);}
+.theme-toggle{width:44px;height:24px;border-radius:999px;background:var(--bg3);border:0.5px solid var(--border2);cursor:pointer;position:relative;flex-shrink:0;}
+.theme-toggle-thumb{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--accent);transition:transform 0.3s;}
+[data-theme="light"] .theme-toggle-thumb{transform:translateX(20px);}
+.theme-icon{font-size:11px;position:absolute;top:50%;transform:translateY(-50%);transition:opacity 0.3s;}
+.icon-moon{right:6px;opacity:1;}
+.icon-sun{left:6px;opacity:0;}
+[data-theme="light"] .icon-moon{opacity:0;}
+[data-theme="light"] .icon-sun{opacity:1;}
+.back-link{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s;margin-bottom:2.5rem;}
+.back-link:hover{color:var(--accent);}
+.post-wrap{max-width:700px;margin:0 auto;padding:4rem 2rem 6rem;}
+.post-tag{font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent);background:var(--accent-dim);padding:4px 12px;border-radius:4px;display:inline-block;margin-bottom:1.5rem;font-weight:500;}
+.post-title{font-family:'DM Serif Display',serif;font-size:clamp(2rem,5vw,3rem);line-height:1.1;color:var(--text);letter-spacing:-0.02em;margin-bottom:1rem;}
+.post-meta{font-size:13px;color:var(--text3);margin-bottom:3rem;display:flex;gap:1.5rem;}
+.post-divider{height:0.5px;background:var(--border);margin-bottom:3rem;}
+.post-body{font-size:16px;color:var(--text2);line-height:1.85;}
+.post-body h2{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--text);margin:2.5rem 0 1rem;letter-spacing:-0.01em;}
+.post-body h3{font-size:1rem;font-weight:500;color:var(--text);margin:2rem 0 0.75rem;letter-spacing:0.01em;}
+.post-body p{margin-bottom:1.25rem;}
+.post-body ul,.post-body ol{margin:0 0 1.25rem 1.5rem;}
+.post-body li{margin-bottom:0.5rem;}
+.post-body strong{color:var(--text);font-weight:500;}
+.highlight-box{background:var(--bg2);border:0.5px solid var(--border);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:1.25rem 1.5rem;margin:2rem 0;font-size:15px;color:var(--text2);}
+.stat-inline{display:inline-block;font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--accent);}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:3rem;padding-top:2rem;border-top:0.5px solid var(--border);}
+.post-tag-sm{font-size:12px;color:var(--text2);background:var(--bg2);border:0.5px solid var(--border);padding:5px 14px;border-radius:999px;}
+.related-section{margin-top:4rem;padding-top:3rem;border-top:0.5px solid var(--border);}
+.related-title{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--text);margin-bottom:1.5rem;}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+.related-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:12px;padding:1.25rem;text-decoration:none;display:block;transition:border-color 0.2s,transform 0.2s;}
+.related-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.related-tag{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);margin-bottom:8px;display:block;font-weight:500;}
+.related-card-title{font-size:14px;color:var(--text);line-height:1.4;}
+footer{border-top:0.5px solid var(--border);padding:2rem;text-align:center;font-size:12px;color:var(--text3);}
+@media(max-width:600px){.nav-links{display:none;}.post-wrap{padding:2rem 1.25rem 4rem;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Sujeev Shahi</a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#blog">Insights</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <span class="theme-icon icon-moon">🌙</span>
+      <span class="theme-icon icon-sun">☀️</span>
+      <span class="theme-toggle-thumb"></span>
+    </button>
+  </div>
+</nav>
+<div class="post-wrap">
+  <a href="index.html#blog" class="back-link">← Back to insights</a>
+  <span class="post-tag">Travel SEO</span>
+  <h1 class="post-title">How I grew organic trekking inquiries by 35% in 12 months</h1>
+  <div class="post-meta"><span>September 2024</span><span>8 min read</span></div>
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:2rem;padding:1rem 1.25rem;background:var(--bg2);border:0.5px solid var(--border);border-radius:12px;">
+  <div style="width:40px;height:40px;border-radius:50%;background:var(--accent-dim);border:0.5px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:var(--accent);flex-shrink:0;">SS</div>
+  <div>
+    <div style="font-size:14px;font-weight:500;color:var(--text);">Sujeev Shahi</div>
+    <div style="font-size:12px;color:var(--text2);">SEO Specialist &nbsp;·&nbsp; 2 years experience &nbsp;·&nbsp; Kathmandu, Nepal</div>
+  </div>
+</div>
+  <div class="post-divider"></div>
+  <div class="post-body">
+
+    <p>When I joined 5K Treks as an SEO Analyst, the site had solid domain authority, well-written content, and a good user experience. But organic inquiries were flat. The problem was not quality — it was strategy. The site was ranking for branded terms and generic trekking terms, but missing the specific, high-intent queries that travelers search for when they are close to booking.</p>
+    <div class="highlight-box">The breakthrough insight: travelers do not search "Nepal trekking." They search "Everest base camp trek 14 days cost from Kathmandu." The more specific the query, the closer the user is to booking.</div>
+    <h2>Phase 1 — Keyword strategy rebuild</h2>
+    <p>I started by auditing every existing page against actual search demand. Using SEMrush, I identified hundreds of high-intent, long-tail trekking queries that had zero representation on the site. Terms like "Annapurna circuit trek difficulty level," "Langtang valley trek permit cost," and "best tea houses Everest base camp route" were getting consistent monthly searches with low competition — and no corresponding page on the site.</p>
+    <p>I built a keyword map that assigned primary and secondary keywords to each itinerary page, created a list of new pages to build, and identified internal linking opportunities to strengthen the topic cluster architecture.</p>
+    <h2>Phase 2 — On-page optimisation of 25+ itinerary pages</h2>
+    <p>Each itinerary page was restructured around a clear primary intent. I rewrote title tags and meta descriptions to match the specific query language travelers use. H1s were updated to reflect the most searched variation of each trek name. Content was expanded with practical, experience-based sections that addressed the questions appearing in "People Also Ask" boxes — altitude acclimatisation advice, gear lists, realistic daily itinerary breakdowns.</p>
+    <p>Internal linking was rebuilt systematically. Every itinerary page linked to a relevant region overview page, a difficulty guide, and a permits and costs page. This strengthened topical authority and improved crawlability significantly.</p>
+    <h2>Phase 3 — Technical performance fixes</h2>
+    <p>Travel research is heavily mobile. I ran a full technical audit focused on mobile experience and found that high-resolution trek photography — beautiful, but enormous in file size — was causing page load times of 6–8 seconds on mobile connections.</p>
+    <p>I compressed and converted 200+ images to WebP format, implemented lazy loading, and added explicit image dimensions to prevent layout shift. Page load time dropped by 1.2 seconds on average, and bounce rate fell by 12%.</p>
+    <h2>Phase 4 — Tracking and iteration</h2>
+    <p>I set up a Search Console filter for each trek category to track ranking movements by cluster. Monthly reviews identified which pages were moving up (reinforce with internal links and content updates) and which were stalling (investigate intent alignment and competitor gap).</p>
+    <p>By month 12, organic inquiries had increased by 35%, with the highest growth coming from long-tail, high-intent queries — exactly as the strategy predicted.</p>
+    <h2>What made the difference</h2>
+    <p>The single biggest lever was specificity. Generic trekking content competes with enormous travel publishers. Hyper-specific, experience-backed content on niche queries — "what to expect on day 3 of the Annapurna circuit" — faces almost no competition and converts at a much higher rate because the user's intent is so clearly defined.</p>
+
+  </div>
+  <div class="tag-row">
+    <span class="post-tag-sm">SEO</span>
+    <span class="post-tag-sm">Travel SEO</span>
+    <span class="post-tag-sm">Sujeev Shahi</span>
+  </div>
+  <div class="related-section">
+    <div class="related-title">More insights</div>
+    <div class="related-grid"><a href="blog-search-intent.html" class="related-card"><span class="related-tag">Keyword Research</span><span class="related-card-title">Search intent mapping: my client onboarding framework</span></a><a href="blog-eeat.html" class="related-card"><span class="related-tag">Content Strategy</span><span class="related-card-title">E-E-A-T is not a checklist — it's a content philosophy</span></a><a href="blog-core-web-vitals.html" class="related-card"><span class="related-tag">Technical SEO</span><span class="related-card-title">Why Core Web Vitals still matter in 2025</span></a></div>
+  </div>
+</div>
+<footer><p>Sujeev Shahi — SEO Specialist &nbsp;·&nbsp; Kathmandu, Nepal &nbsp;·&nbsp; 2026</p></footer>
+<script>
+const toggle = document.getElementById('themeToggle');
+const html = document.documentElement;
+const saved = localStorage.getItem('theme') || 'dark';
+html.setAttribute('data-theme', saved);
+toggle.addEventListener('click', () => {
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+});
+</script>
+</body>
+</html>

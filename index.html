@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sujeev Shahi — SEO Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root {
+  --bg:#0d0d0d;--bg2:#161616;--bg3:#1f1f1f;
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
+  --text:#f0ede8;--text2:#a09a92;--text3:#635e58;
+  --accent:#c8f064;--accent2:#a8d44a;--accent-dim:rgba(200,240,100,0.1);--accent-dim2:rgba(200,240,100,0.06);
+  --nav-bg:rgba(13,13,13,0.92);
+}
+[data-theme="light"] {
+  --bg:#f8f6f1;--bg2:#ffffff;--bg3:#f0ede8;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);
+  --text:#1a1a1a;--text2:#5a5550;--text3:#9a9590;
+  --accent:#5a8f00;--accent2:#4a7800;--accent-dim:rgba(90,143,0,0.1);--accent-dim2:rgba(90,143,0,0.05);
+  --nav-bg:rgba(248,246,241,0.92);
+}
+
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased;transition:background 0.3s,color 0.3s;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:56px;transition:background 0.3s;}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:18px;color:var(--text);}
+.nav-right{display:flex;align-items:center;gap:1.5rem;}
+.nav-links{display:flex;gap:1.8rem;}
+.nav-links a{font-size:13px;color:var(--text2);letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--accent);}
+
+/* THEME TOGGLE */
+.theme-toggle{width:44px;height:24px;border-radius:999px;background:var(--bg3);border:0.5px solid var(--border2);cursor:pointer;position:relative;transition:background 0.3s;flex-shrink:0;}
+.theme-toggle-thumb{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--accent);transition:transform 0.3s;}
+[data-theme="light"] .theme-toggle-thumb{transform:translateX(20px);}
+.theme-icon{font-size:11px;position:absolute;top:50%;transform:translateY(-50%);transition:opacity 0.3s;}
+.icon-moon{right:6px;opacity:1;}
+.icon-sun{left:6px;opacity:0;}
+[data-theme="light"] .icon-moon{opacity:0;}
+[data-theme="light"] .icon-sun{opacity:1;}
+
+/* CV BUTTON */
+.cv-btn{font-size:12px;font-family:'DM Sans',sans-serif;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-dim);border:0.5px solid var(--accent);padding:6px 14px;border-radius:999px;cursor:pointer;text-decoration:none;transition:all 0.2s;white-space:nowrap;}
+.cv-btn:hover{background:var(--accent);color:var(--bg);text-decoration:none;}
+
+/* HERO */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:6rem 2rem 4rem;max-width:900px;margin:0 auto;}
+.hero-label{font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;display:flex;align-items:center;gap:10px;}
+.hero-label::before{content:'';display:inline-block;width:28px;height:1px;background:var(--accent);}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(3rem,8vw,6rem);line-height:1.05;color:var(--text);margin-bottom:1.5rem;letter-spacing:-0.02em;}
+.hero h1 em{font-style:italic;color:var(--accent);}
+.hero-desc{font-size:17px;color:var(--text2);max-width:560px;line-height:1.8;margin-bottom:2.5rem;}
+.hero-meta{display:flex;gap:2rem;flex-wrap:wrap;}
+.hero-meta-item{display:flex;flex-direction:column;gap:4px;}
+.hero-meta-item span:first-child{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--text3);}
+.hero-meta-item span:last-child{font-size:14px;color:var(--text);font-weight:500;}
+
+/* STATS BANNER */
+.stats-banner{border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);background:var(--bg2);padding:2.5rem 2rem;}
+.stats-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2rem;}
+.stat{display:flex;flex-direction:column;gap:6px;}
+.stat-number{font-family:'DM Serif Display',serif;font-size:2.4rem;color:var(--accent);line-height:1;}
+.stat-label{font-size:12px;color:var(--text2);line-height:1.4;}
+
+/* SECTION */
+section{max-width:900px;margin:0 auto;padding:5rem 2rem;}
+.section-header{display:flex;align-items:center;gap:16px;margin-bottom:3rem;}
+.section-number{font-size:11px;color:var(--text3);letter-spacing:0.1em;font-weight:500;}
+.section-title-h2{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--text);letter-spacing:-0.01em;}
+.section-divider{flex:1;height:0.5px;background:var(--border);}
+
+/* CASE CARD */
+.case-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:2rem;transition:border-color 0.2s;}
+.case-card:hover{border-color:var(--border2);}
+.case-header{padding:2rem 2rem 1.5rem;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;}
+.case-company{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;font-weight:500;}
+.case-title{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--text);margin-bottom:6px;letter-spacing:-0.01em;}
+.case-role{font-size:13px;color:var(--text2);}
+.case-period{font-size:12px;color:var(--text3);background:var(--bg3);border:0.5px solid var(--border);padding:4px 12px;border-radius:999px;white-space:nowrap;}
+.case-body{padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+.case-section-label{font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:var(--text3);margin-bottom:12px;font-weight:500;}
+.case-text{font-size:14px;color:var(--text2);line-height:1.8;}
+.process-steps{display:flex;flex-direction:column;gap:10px;}
+.process-step{display:flex;align-items:flex-start;gap:12px;font-size:14px;color:var(--text2);}
+.step-dot{width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:0.5px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--accent);flex-shrink:0;margin-top:2px;font-weight:500;}
+.results-row{padding:1.5rem 2rem;background:var(--accent-dim2);border-top:0.5px solid var(--border);display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1.5rem;}
+.result-item{display:flex;flex-direction:column;gap:4px;}
+.result-number{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--accent);line-height:1;}
+.result-desc{font-size:12px;color:var(--text2);line-height:1.4;}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border);border:0.5px solid var(--border);border-radius:16px;overflow:hidden;}
+.skill-cell{background:var(--bg2);padding:1.5rem;transition:background 0.2s;}
+.skill-cell:hover{background:var(--bg3);}
+.skill-name{font-size:14px;font-weight:500;color:var(--text);margin-bottom:6px;}
+.skill-desc{font-size:12px;color:var(--text2);line-height:1.5;}
+.skill-tag{display:inline-block;margin-top:10px;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);background:var(--accent-dim);padding:3px 8px;border-radius:4px;}
+.tools-list{display:flex;flex-wrap:wrap;gap:10px;}
+.tool-pill{font-size:13px;color:var(--text2);background:var(--bg2);border:0.5px solid var(--border);padding:6px 16px;border-radius:999px;transition:all 0.2s;}
+.tool-pill:hover{border-color:var(--accent);color:var(--accent);}
+
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;}
+.blog-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:16px;padding:1.5rem;transition:border-color 0.2s,transform 0.2s;cursor:pointer;text-decoration:none;display:block;}
+.blog-card:hover{border-color:var(--border2);transform:translateY(-2px);text-decoration:none;}
+.blog-tag{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);background:var(--accent-dim);padding:3px 10px;border-radius:4px;display:inline-block;margin-bottom:12px;font-weight:500;}
+.blog-title{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--text);line-height:1.35;margin-bottom:10px;letter-spacing:-0.01em;}
+.blog-excerpt{font-size:13px;color:var(--text2);line-height:1.7;}
+.blog-meta{margin-top:16px;display:flex;justify-content:space-between;align-items:center;}
+.blog-date{font-size:11px;color:var(--text3);}
+.blog-read{font-size:11px;color:var(--accent);letter-spacing:0.06em;text-transform:uppercase;}
+
+/* CONTACT */
+.contact-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:16px;padding:3rem 2rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;}
+.contact-text h3{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--text);margin-bottom:8px;letter-spacing:-0.01em;}
+.contact-text p{font-size:14px;color:var(--text2);}
+.contact-links{display:flex;flex-direction:column;gap:10px;}
+.contact-link{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text2);text-decoration:none;transition:color 0.2s;}
+.contact-link:hover{color:var(--accent);}
+.contact-link-icon{width:32px;height:32px;border-radius:8px;background:var(--bg3);border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;}
+
+footer{border-top:0.5px solid var(--border);padding:2rem;text-align:center;font-size:12px;color:var(--text3);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.hero>*{opacity:0;animation:fadeUp 0.6s ease forwards;}
+.hero>*:nth-child(1){animation-delay:0.1s;}
+.hero>*:nth-child(2){animation-delay:0.2s;}
+.hero>*:nth-child(3){animation-delay:0.3s;}
+.hero>*:nth-child(4){animation-delay:0.4s;}
+
+.count-animate{transition:color 0.3s;}
+
+@media(max-width:600px){
+  .case-body{grid-template-columns:1fr;}
+  .hero h1{font-size:2.8rem;}
+  .nav-links{display:none;}
+  .blog-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Sujeev Shahi</span>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#blog">Insights</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="Sujeev_Shahi.pdf" download class="cv-btn">Download CV</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <span class="theme-icon icon-moon">🌙</span>
+      <span class="theme-icon icon-sun">☀️</span>
+      <span class="theme-toggle-thumb"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">SEO Portfolio</div>
+  <h1>Turning search into<br><em>measurable growth</em></h1>
+  <p class="hero-desc">SEO Specialist with 2 years of agency and in-house experience delivering measurable organic growth. 200+ Page 1 rankings, 40% YoY traffic increases, and 15+ clients managed across B2B SaaS and travel verticals.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><span>Based in</span><span>Kathmandu, Nepal</span></div>
+    <div class="hero-meta-item"><span>Experience</span><span>2+ Years</span></div>
+    <div class="hero-meta-item"><span>Clients served</span><span>15+</span></div>
+    <div class="hero-meta-item"><span>Specialisation</span><span>Technical SEO &amp; Content Strategy</span></div>
+  </div>
+</div>
+
+<!-- STATS BANNER -->
+<div class="stats-banner">
+  <div class="stats-inner">
+    <div class="stat"><span class="stat-number"><span class="counter" data-target="200" data-suffix="+">0</span></span><span class="stat-label">Page 1 rankings secured</span></div>
+    <div class="stat"><span class="stat-number"><span class="counter" data-target="40" data-suffix="%">0</span></span><span class="stat-label">YoY organic traffic increase</span></div>
+    <div class="stat"><span class="stat-number"><span class="counter" data-target="35" data-suffix="%">0</span></span><span class="stat-label">Growth in organic inquiries</span></div>
+    <div class="stat"><span class="stat-number"><span class="counter" data-target="22" data-suffix="%">0</span></span><span class="stat-label">Increase in organic revenue pipeline</span></div>
+    <div class="stat"><span class="stat-number"><span class="counter" data-target="15" data-suffix="%">0</span></span><span class="stat-label">CTR boost via Schema Markup</span></div>
+  </div>
+</div>
+
+<!-- CASE STUDIES -->
+<section id="work">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2 class="section-title-h2">Case studies</h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Web Tuned Studio</div>
+        <div class="case-title">Multi-client SEO growth &amp; technical audits</div>
+        <div class="case-role">SEO Specialist &nbsp;·&nbsp; Solo SEO lead — owned strategy, execution, and reporting end-to-end</div>
+      </div>
+      <span class="case-period">2025 – 2026</span>
+    </div>
+    <div class="case-body">
+      <div>
+        <div class="case-section-label">The challenge</div>
+        <p class="case-text">A portfolio of 15+ clients across different industries had varying degrees of technical debt — crawl errors, poor Core Web Vitals, thin content, and missing structured data. Rankings were stagnant despite decent domain authority, and clients lacked clear visibility into ROI from organic channels.</p>
+      </div>
+      <div>
+        <div class="case-section-label">Strategy &amp; process</div>
+        <div class="process-steps">
+          <div class="process-step"><span class="step-dot">1</span><span>Comprehensive technical SEO audits per client — crawl errors, site health, Core Web Vitals</span></div>
+          <div class="process-step"><span class="step-dot">2</span><span>Data-driven keyword strategy using SEMrush targeting high-intent search terms</span></div>
+          <div class="process-step"><span class="step-dot">3</span><span>On-page optimisation and content restructuring for E-E-A-T compliance</span></div>
+          <div class="process-step"><span class="step-dot">4</span><span>Implemented JSON-LD Schema Markup and improved mobile responsiveness</span></div>
+          <div class="process-step"><span class="step-dot">5</span><span>Built automated dashboards in Looker Studio using GA4 + Search Console data</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="results-row">
+      <div class="result-item"><span class="result-number">40%</span><span class="result-desc">YoY organic traffic increase on key service pages</span></div>
+      <div class="result-item"><span class="result-number">+25%</span><span class="result-desc">Average site health score improvement</span></div>
+      <div class="result-item"><span class="result-number">15%</span><span class="result-desc">CTR boost from rich snippets via Schema</span></div>
+      <div class="result-item"><span class="result-number">Top 3</span><span class="result-desc">Rankings for competitive industry keywords</span></div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <div>
+        <div class="case-company">5K Treks</div>
+        <div class="case-title">Niche travel SEO &amp; organic inquiry growth</div>
+        <div class="case-role">SEO Analyst &nbsp;·&nbsp; Led keyword strategy, on-page optimisation, and technical fixes independently</div>
+      </div>
+      <span class="case-period">2024 – 2025</span>
+    </div>
+    <div class="case-body">
+      <div>
+        <div class="case-section-label">The challenge</div>
+        <p class="case-text">5K Treks had a well-built site but lacked an intent-driven keyword strategy. Trekking itinerary pages were not optimised for the specific high-intent queries travelers use before booking, and the site was suffering from slow load times and high bounce rates — especially on mobile.</p>
+      </div>
+      <div>
+        <div class="case-section-label">Strategy &amp; process</div>
+        <div class="process-steps">
+          <div class="process-step"><span class="step-dot">1</span><span>Niche keyword research targeting high-intent trekking and booking-related queries</span></div>
+          <div class="process-step"><span class="step-dot">2</span><span>Full-scale on-page optimisation of 25+ itinerary pages — search intent, E-E-A-T, internal linking</span></div>
+          <div class="process-step"><span class="step-dot">3</span><span>Technical audits focused on mobile responsiveness and page load performance</span></div>
+          <div class="process-step"><span class="step-dot">4</span><span>Bulk image optimisation — 200+ high-res images compressed for speed and Image Search visibility</span></div>
+          <div class="process-step"><span class="step-dot">5</span><span>Performance tracking via Search Console and GA4 to monitor ranking shifts and CTR</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="results-row">
+      <div class="result-item"><span class="result-number">35%</span><span class="result-desc">Increase in organic inquiries within 12 months</span></div>
+      <div class="result-item"><span class="result-number">-12%</span><span class="result-desc">Reduction in bounce rate</span></div>
+      <div class="result-item"><span class="result-number">1.2s</span><span class="result-desc">Page load speed improvement</span></div>
+      <div class="result-item"><span class="result-number">200+</span><span class="result-desc">Images optimised for speed &amp; Image Search</span></div>
+      
+    </div>
+  </div>
+  <!-- Case Studies Section: Keyword Proof -->
+<section id="case-studies" style="max-width:1100px;margin:6rem auto;padding:0 2rem;">
+
+  <!-- Header -->
+  <div style="max-width:700px;margin-bottom:3.5rem;">
+    <h2 style="font-family:'DM Serif Display',serif;font-size:2.4rem;color:var(--text);margin-bottom:0.75rem;">
+      Proven SEO Results
+    </h2>
+    <p style="font-size:15px;color:var(--text2);line-height:1.6;">
+      Real keyword rankings from competitive local markets. Each case study shows measurable growth, not assumptions.
+    </p>
+  </div>
+
+  <!-- CASE STUDY CARD -->
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:2.5rem;margin-bottom:2.5rem;">
+
+    <!-- Top Row -->
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;margin-bottom:2rem;">
+      
+      <div>
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent);margin-bottom:6px;">
+          Local SEO · Australia
+        </div>
+        <h3 style="font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--text);margin-bottom:0.5rem;">
+          Global Shotokan Karate
+        </h3>
+        <p style="font-size:14px;color:var(--text2);max-width:520px;line-height:1.6;">
+          Ranked a local martial arts brand across multiple Perth suburbs by targeting high-intent, geo-specific keywords for kids and teens programs.
+        </p>
+        <p style="font-size:13px;color:var(--text3);margin-bottom:1rem;">
+        Timeline: Achieved within 3–4 months of SEO implementation
+        </p>
+      </div>
+
+      <!-- Stats -->
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:22px;color:var(--text);font-weight:600;">#1</div>
+          <div style="font-size:12px;color:var(--text3);">Top Position</div>
+        </div>
+        <div>
+          <div style="font-size:22px;color:var(--text);font-weight:600;">30+</div>
+          <div style="font-size:12px;color:var(--text3);">Keywords Ranked</div>
+        </div>
+        <div>
+          <div style="font-size:22px;color:var(--text);font-weight:600;">Top 4</div>
+          <div style="font-size:12px;color:var(--text3);">Avg Position</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <div style="height:1px;background:var(--border);margin-bottom:2rem;"></div>
+
+    <!-- Content Grid -->
+    <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:2rem;">
+
+      <!-- LEFT: KEYWORDS -->
+      <div>
+        <h4 style="font-size:13px;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);margin-bottom:1rem;">
+          Ranking Highlights
+        </h4>
+
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--text2);">
+          <div style="display:flex;justify-content:space-between;">
+            <span>Karate in Perth</span>
+            <strong style="color:var(--accent);">#2</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span>Karate Ellenbrook</span>
+            <strong style="color:var(--accent);">#2</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span>Karate Doubleview</span>
+            <strong style="color:var(--accent);">#2</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span>Kids Karate Classes</span>
+            <strong style="color:var(--accent);">#4</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span>Teens Karate Perth</span>
+            <strong style="color:var(--accent);">#1</strong>
+          </div>
+          <p style="font-size:13px;color:var(--text3);margin-bottom:1.5rem;">
+  Result: Increased local visibility and class inquiries from organic search
+</p>
+        </div>
+      </div>
+
+      <!-- RIGHT: IMAGES -->
+      <div>
+        <h4 style="font-size:13px;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);margin-bottom:1rem;">
+          SERP Evidence (Click to Zoom)
+        </h4>
+
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
+          
+          <div style="position:relative;">
+            <img src="images/karate-perth-serp.png" onclick="openLightbox(this.src)" style="width:100%;border-radius:10px;border:1px solid var(--border);cursor:zoom-in;">
+            <div style="position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.75);color:#fff;font-size:11px;padding:4px 8px;border-radius:6px;">#2 Perth</div>
+          </div>
+
+          <div style="position:relative;">
+            <img src="images/karate-ellenbrook.png" onclick="openLightbox(this.src)" style="width:100%;border-radius:10px;border:1px solid var(--border);cursor:zoom-in;">
+            <div style="position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.75);color:#fff;font-size:11px;padding:4px 8px;border-radius:6px;">#2 Ellenbrook</div>
+          </div>
+
+          <div style="position:relative;">
+            <img src="images/karate-doubleview.png" onclick="openLightbox(this.src)" style="width:100%;border-radius:10px;border:1px solid var(--border);cursor:zoom-in;">
+            <div style="position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.75);color:#fff;font-size:11px;padding:4px 8px;border-radius:6px;">#2 Doubleview</div>
+          </div>
+
+          <div style="position:relative;">
+            <img src="images/kids-karate-perth.png" onclick="openLightbox(this.src)" style="width:100%;border-radius:10px;border:1px solid var(--border);cursor:zoom-in;">
+            <div style="position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.75);color:#fff;font-size:11px;padding:4px 8px;border-radius:6px;">#4 Kids</div>
+          </div>
+
+        </div>
+
+        <div style="margin-top:12px;position:relative;">
+          <img src="images/teens-karate-perth.png" onclick="openLightbox(this.src)" style="width:100%;border-radius:12px;border:1px solid var(--border);cursor:zoom-in;">
+          <div style="position:absolute;top:10px;left:10px;background:var(--accent);color:#000;font-size:11px;padding:5px 10px;border-radius:6px;font-weight:600;">#1 Teens Karate</div>
+        </div>
+
+        <p style="font-size:12px;color:var(--text3);margin-top:10px;line-height:1.5;">
+          Rankings verified via incognito Google search with Perth geo-targeting (2026). Consistent top positions across transactional keywords.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LIGHTBOX SCRIPT -->
+  <script>
+    function openLightbox(src) {
+      const overlay = document.createElement('div');
+      overlay.style = `
+        position:fixed;
+        top:0;left:0;
+        width:100%;height:100%;
+        background:rgba(0,0,0,0.9);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        z-index:9999;
+        cursor:zoom-out;
+      `;
+
+      const img = document.createElement('img');
+      img.src = src;
+      img.style = "max-width:92%;max-height:92%;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.5);";
+
+      overlay.onclick = () => overlay.remove();
+
+      overlay.appendChild(img);
+      document.body.appendChild(overlay);
+    }
+  </script>
+
+
+
+  <!-- CASE STUDY CARD 2 -->
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:2.5rem;margin-bottom:2.5rem;">
+
+    <!-- Top Row -->
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;margin-bottom:2rem;">
+      
+      <div>
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent);margin-bottom:6px;">
+          Local SEO · Nepal
+        </div>
+        <h3 style="font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--text);margin-bottom:0.5rem;">
+          Hotel Jampa — Thamel
+        </h3>
+        <p style="font-size:14px;color:var(--text2);max-width:520px;line-height:1.6;">
+          Positioned a boutique hotel in one of Kathmandu’s most competitive tourist zones by targeting high-intent booking keywords and optimizing local visibility.
+        </p>
+      </div>
+
+      <!-- Stats -->
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:22px;color:var(--text);font-weight:600;">#1</div>
+          <div style="font-size:12px;color:var(--text3);">Top Rankings</div>
+        </div>
+        <div>
+          <div style="font-size:22px;color:var(--text);font-weight:600;">10+</div>
+          <div style="font-size:12px;color:var(--text3);">Keywords Ranked</div>
+        </div>
+        <div>
+          <div style="font-size:22px;color:var(--text);font-weight:600;">Top 5</div>
+          <div style="font-size:12px;color:var(--text3);">Max Position</div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--text3);margin-bottom:1rem;">
+  Timeline: Achieved within 3–4 months of SEO implementation
+      </p>
+    </div>
+
+    <!-- Divider -->
+    <div style="height:1px;background:var(--border);margin-bottom:2rem;"></div>
+
+    <!-- Content Grid -->
+    <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:2rem;">
+
+      <!-- LEFT: KEYWORDS -->
+      <div>
+        <h4 style="font-size:13px;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);margin-bottom:1rem;">
+          Ranking Highlights
+        </h4>
+
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--text2);">
+          <div style="display:flex;justify-content:space-between;">
+            <span>Hotel in Thamel Kathmandu</span>
+            <strong style="color:var(--accent);">#1</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span>Rooms in Thamel Kathmandu</span>
+            <strong style="color:var(--accent);">#1</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span>3 Star Hotel Thamel</span>
+            <strong style="color:var(--accent);">#1</strong>
+          </div>
+          <p style="font-size:13px;color:var(--text3);margin-top:6px;">
+  Result: Improved booking visibility and increased organic discovery for high-intent travel searches
+</p>
+        </div>
+
+        <!-- Optional Insight -->
+        <div style="margin-top:1.5rem;font-size:13px;color:var(--text3);line-height:1.6;">
+          Focused on transactional keywords with strong booking intent, improving both organic visibility and local pack presence.
+        </div>
+      </div>
+
+      <!-- RIGHT: IMAGES -->
+      <div>
+        <h4 style="font-size:13px;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);margin-bottom:1rem;">
+          SERP Evidence (Click to Zoom)
+        </h4>
+
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
+          
+          <div style="position:relative;">
+            <img src="images/hotel-thamel-1.png" onclick="openLightbox(this.src)" style="width:100%;border-radius:10px;border:1px solid var(--border);cursor:zoom-in;">
+            <div style="position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.75);color:#fff;font-size:11px;padding:4px 8px;border-radius:6px;">#1 Hotel Thamel</div>
+          </div>
+
+          <div style="position:relative;">
+            <img src="images/rooms-thamel.png" onclick="openLightbox(this.src)" style="width:100%;border-radius:10px;border:1px solid var(--border);cursor:zoom-in;">
+            <div style="position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.75);color:#fff;font-size:11px;padding:4px 8px;border-radius:6px;">#1 Rooms</div>
+          </div>
+
+          <div style="position:relative;">
+            <img src="images/3star-thamel.png" onclick="openLightbox(this.src)" style="width:100%;border-radius:10px;border:1px solid var(--border);cursor:zoom-in;">
+            <div style="position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.75);color:#fff;font-size:11px;padding:4px 8px;border-radius:6px;">#1 3-Star</div>
+          </div>
+
+        </div>
+
+        <p style="font-size:12px;color:var(--text3);margin-top:10px;line-height:1.5;">
+          Rankings verified via incognito Google search with Kathmandu geo-targeting (2026). Strong visibility across high-intent travel queries.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title-h2">Core skills</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-cell"><div class="skill-name">Technical SEO</div><div class="skill-desc">Crawl audits, Core Web Vitals, site health scoring, Schema Markup (JSON-LD), mobile optimisation.</div><span class="skill-tag">Foundation</span></div>
+    <div class="skill-cell"><div class="skill-name">Keyword research</div><div class="skill-desc">High-intent keyword mapping, search intent analysis, gap identification using SEMrush &amp; Ahrefs.</div><span class="skill-tag">Strategy</span></div>
+    <div class="skill-cell"><div class="skill-name">On-page &amp; content</div><div class="skill-desc">E-E-A-T optimisation, content architecture, internal linking, meta optimisation.</div><span class="skill-tag">Execution</span></div>
+    <div class="skill-cell"><div class="skill-name">Data &amp; analytics</div><div class="skill-desc">GA4, Google Search Console, Looker Studio dashboards for transparent client ROI reporting.</div><span class="skill-tag">Reporting</span></div>
+    <div class="skill-cell"><div class="skill-name">Digital marketing</div><div class="skill-desc">Holistic understanding of how SEO integrates with broader digital marketing strategy and revenue goals.</div><span class="skill-tag">Growth</span></div>
+    <div class="skill-cell"><div class="skill-name">Communication</div><div class="skill-desc">Clear client reporting, stakeholder communication, translating technical SEO into business impact.</div><span class="skill-tag">Soft skill</span></div>
+  </div>
+  <div style="margin-top:2.5rem;">
+    <div class="case-section-label" style="margin-bottom:16px;">Tools I work with</div>
+    <div class="tools-list">
+      <span class="tool-pill">SEMrush</span>
+      <span class="tool-pill">Ahrefs</span>
+      <span class="tool-pill">Google Search Console</span>
+      <span class="tool-pill">Google Analytics 4</span>
+      <span class="tool-pill">Looker Studio</span>
+      <span class="tool-pill">Screaming Frog</span>
+      <span class="tool-pill">Google PageSpeed Insights</span>
+      <span class="tool-pill">JSON-LD Schema</span>
+    </div>
+  </div>
+  
+</section>
+
+<!-- BLOG / INSIGHTS -->
+<section id="blog">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title-h2">SEO insights</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="blog-grid">
+    <a href="blog-core-web-vitals.html" class="blog-card">
+      <span class="blog-tag">Technical SEO</span>
+      <div class="blog-title">Why Core Web Vitals still matter in 2025 — and how to fix them fast</div>
+      <div class="blog-excerpt">CWV are not just a ranking signal — they directly affect user experience and conversion rates. Here's my practical audit framework for resolving LCP, INP, and CLS issues across client sites.</div>
+      <div class="blog-meta"><span class="blog-date">March 2025</span><span class="blog-read">5 min read →</span></div>
+    </a>
+    <a href="blog-eeat.html" class="blog-card">
+      <span class="blog-tag">Content Strategy</span>
+      <div class="blog-title">E-E-A-T is not a checklist — it's a content philosophy</div>
+      <div class="blog-excerpt">Most SEOs treat E-E-A-T as a box-ticking exercise. The brands winning in 2025 have built entire content systems around demonstrating genuine expertise and first-hand experience.</div>
+      <div class="blog-meta"><span class="blog-date">January 2025</span><span class="blog-read">6 min read →</span></div>
+    </a>
+    <a href="blog-search-intent.html" class="blog-card">
+      <span class="blog-tag">Keyword Research</span>
+      <div class="blog-title">Search intent mapping: the framework I use for every client onboarding</div>
+      <div class="blog-excerpt">Before touching a single meta tag, I map every target keyword to an intent tier. This process alone has been responsible for the biggest traffic wins I've delivered across industries.</div>
+      <div class="blog-meta"><span class="blog-date">November 2024</span><span class="blog-read">7 min read →</span></div>
+    </a>
+    <a href="blog-looker-studio.html" class="blog-card">
+      <span class="blog-tag">Analytics</span>
+      <div class="blog-title">Building SEO dashboards in Looker Studio that clients actually understand</div>
+      <div class="blog-excerpt">Most reporting buries the insight under data. I'll show you the exact dashboard structure I use to communicate organic ROI clearly — without overwhelming non-technical stakeholders.</div>
+      <div class="blog-meta"><span class="blog-date">October 2024</span><span class="blog-read">4 min read →</span></div>
+    </a>
+    <a href="blog-travel-seo.html" class="blog-card">
+      <span class="blog-tag">Travel SEO</span>
+      <div class="blog-title">How I grew organic trekking inquiries by 35% in 12 months</div>
+      <div class="blog-excerpt">A deep-dive into the niche keyword strategy, on-page optimisation, and technical fixes that turned 5K Treks' stagnant organic channel into its primary booking source.</div>
+      <div class="blog-meta"><span class="blog-date">September 2024</span><span class="blog-read">8 min read →</span></div>
+    </a>
+    <a href="blog-schema-markup.html" class="blog-card">
+      <span class="blog-tag">Schema Markup</span>
+      <div class="blog-title">JSON-LD Schema: the underused lever for CTR improvement</div>
+      <div class="blog-excerpt">Implementing the right Schema types on the right pages drove a 15% CTR lift for my clients. Here's exactly which Schema types matter most and how to implement them without errors.</div>
+      <div class="blog-meta"><span class="blog-date">August 2024</span><span class="blog-read">5 min read →</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-number">04</span>
+    <h2 class="section-title-h2">Get in touch</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="contact-card">
+    <div class="contact-text">
+      <h3>Let's work together</h3>
+      <p>Open to full-time SEO roles in Kathmandu. Available to join immediately.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:sujeevshahi666@gmail.com" class="contact-link"><span class="contact-link-icon">✉</span>sujeevshahi666@gmail.com</a>
+      <a href="tel:+9779805670678" class="contact-link"><span class="contact-link-icon">✆</span>+977 9805670678</a>
+      <span class="contact-link"><span class="contact-link-icon">⊙</span>Baluwatar, Kathmandu</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Sujeev Shahi — SEO Specialist &nbsp;·&nbsp; Kathmandu, Nepal &nbsp;·&nbsp; 2026</p>
+</footer>
+
+<script>
+// THEME TOGGLE
+const toggle = document.getElementById('themeToggle');
+const html = document.documentElement;
+const saved = localStorage.getItem('theme') || 'dark';
+html.setAttribute('data-theme', saved);
+toggle.addEventListener('click', () => {
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+});
+
+// COUNTER ANIMATION
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const duration = 1800;
+  const start = performance.now();
+  function step(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+const counters = document.querySelectorAll('.counter');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounter(entry.target);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => observer.observe(c));
+</script>
+</body>
+</html>
